@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hariharan N — Software Developer</title>
+  <meta name="description" content="Portfolio of Hariharan N, Computer Science Engineering student passionate about programming and problem solving." />
+
+  <style>
+    /* ---------- Reset & base ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --radius: 12px;
+      --max: 1000px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section { padding: 4rem 0; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { font-size: 1.75rem; margin-bottom: 1.5rem; }
+
+    /* ---------- Header / nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #334155;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a { color: var(--muted); font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 6rem 0 4rem; }
+
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1rem; }
+    .hero .accent { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 650px; font-size: 1.1rem; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .hero-meta a { color: var(--accent); }
+
+    .btn-row { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { transform: translateY(-2px); text-decoration: none; }
+
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); }
+    .btn-outline:hover { background: rgba(56, 189, 248, 0.1); text-decoration: none; }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+    .tag {
+      background: var(--bg-alt);
+      border: 1px solid #334155;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .skill-group { margin-bottom: 1.25rem; }
+    .skill-group h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent); }
+
+    /* ---------- Projects ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-alt);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .card-img {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid #334155;
+    }
+
+    .card-img svg { width: 100%; height: 100%; display: block; }
+
+    .card-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+
+    .card h3 { font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* ---------- Education ---------- */
+    .edu-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+
+    .edu-item {
+      background: var(--bg-alt);
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .edu-item h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .edu-item p { color: var(--muted); font-size: 0.95rem; }
+    .edu-item .score { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+    /* ---------- Contact ---------- */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid #334155;
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-alt);
+        flex-direction: column;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .nav-links.open { max-height: 400px; }
+      .nav-links li { border-top: 1px solid #334155; }
+      .nav-links a { display: block; padding: 1rem 1.25rem; }
+
+      .hero { padding: 4rem 0 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Hari<span>haran</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <h1>Hi, I'm <span class="accent">Hariharan N</span>.<br />Computer Science Engineering Student.</h1>
+    <p>Passionate Computer Science Engineering student with a strong interest in programming and problem solving. Currently building skills in core computer science concepts and eager to learn new technologies and gain practical experience.</p>
+    <div class="hero-meta">
+      <a href="mailto:hariharann414@gmail.com">hariharann414@gmail.com</a>
+      <a href="tel:+919361323896">+91 93613 23896</a>
+      <span>Tiruchirappalli</span>
+      <a href="https://github.com/Hariharan-1211" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/hariharan-n-6a86bb326" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://leetcode.com/u/Hariharan-N" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="HARIHARAN_N_RESUME.pdf" download class="btn btn-outline">Download Resume</a>
+    </div>
+  </section>
+
+  <!-- About / Skills -->
+  <section id="about" class="container reveal">
+    <h2>About</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Computer Science and Engineering student at Kongu Engineering College (2024–2028) with a strong interest in programming and problem solving. I'm building solid foundations in core CS concepts, full-stack web development, machine learning, and data analytics — and I'm always eager to learn new technologies and gain hands-on experience.</p>
+      </div>
+      <div>
+        <div class="skill-group">
+          <h3>Programming Languages</h3>
+          <div class="skills">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Database Management</h3>
+          <div class="skills">
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Areas of Interest</h3>
+          <div class="skills">
+            <span class="tag">Full-Stack Web Development</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Data Analytics</span>
+            <span class="tag">DSA</span>
+            <span class="tag">DBMS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="skills">
+            <span class="tag">Tamil</span>
+            <span class="tag">English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container reveal">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <!-- Project 1: Fair Tolling -->
+      <article class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fair Tolling intelligent toll system illustration">
+            <defs>
+              <linearGradient id="tollBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="tollAccent" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#tollBg)"/>
+            <!-- road -->
+            <rect x="0" y="150" width="400" height="75" fill="#0f172a"/>
+            <rect x="0" y="150" width="400" height="2" fill="#334155"/>
+            <!-- dashed road lines -->
+            <g fill="#94a3b8" opacity="0.5">
+              <rect x="20" y="185" width="30" height="4" rx="2"/>
+              <rect x="80" y="185" width="30" height="4" rx="2"/>
+              <rect x="140" y="185" width="30" height="4" rx="2"/>
+              <rect x="200" y="185" width="30" height="4" rx="2"/>
+              <rect x="260" y="185" width="30" height="4" rx="2"/>
+              <rect x="320" y="185" width="30" height="4" rx="2"/>
+            </g>
+            <!-- toll gantry -->
+            <rect x="150" y="60" width="100" height="8" rx="3" fill="url(#tollAccent)"/>
+            <rect x="155" y="68" width="8" height="85" fill="#38bdf8" opacity="0.7"/>
+            <rect x="237" y="68" width="8" height="85" fill="#38bdf8" opacity="0.7"/>
+            <!-- sensor waves -->
+            <g stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.7">
+              <path d="M180,90 Q180,110 200,110 Q220,110 220,90"/>
+              <path d="M170,95 Q170,125 200,125 Q230,125 230,95"/>
+            </g>
+            <!-- car -->
+            <g transform="translate(185,140)">
+              <rect x="0" y="10" width="50" height="18" rx="6" fill="#ef4444"/>
+              <rect x="8" y="2" width="34" height="12" rx="4" fill="#f87171"/>
+              <circle cx="12" cy="30" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="38" cy="30" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+            </g>
+            <text x="200" y="40" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Fair Tolling</text>
+            <text x="200" y="56" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Distance-Based Intelligent Toll System</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Fair Tolling</h3>
+          <p>An intelligent toll system that charges users based on the distance traveled. It monitors vehicles in real time and calculates tolls automatically — reducing traffic congestion, human errors, and overcharging.</p>
+          <div class="card-tags">
+            <span class="tag">Intelligent Tolling</span>
+            <span class="tag">Real-Time Monitoring</span>
+            <span class="tag">Automation</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: Pneumonia Detection -->
+      <article class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pneumonia detection chest X-ray analysis illustration">
+            <defs>
+              <linearGradient id="mlBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="lung" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#818cf8" stop-opacity="0.5"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#mlBg)"/>
+            <g transform="translate(200,105)">
+              <path d="M-45,-40 Q-70,-10 -55,45 Q-45,70 -20,60 Q-10,40 -15,0 Q-20,-30 -45,-40 Z" fill="url(#lung)" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M45,-40 Q70,-10 55,45 Q45,70 20,60 Q10,40 15,0 Q20,-30 45,-40 Z" fill="url(#lung)" stroke="#38bdf8" stroke-width="1.5"/>
+              <rect x="-4" y="-55" width="8" height="30" rx="3" fill="#94a3b8"/>
+              <circle cx="0" cy="-55" r="6" fill="#e2e8f0"/>
+            </g>
+            <rect x="60" y="100" width="280" height="2" fill="#38bdf8" opacity="0.4"/>
+            <circle cx="200" cy="105" r="70" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.4"/>
+            <text x="200" y="190" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Pneumonia Detection</text>
+            <text x="200" y="208" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">HOG + SVM · KNN · Random Forest · LR</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Pneumonia Detection Using Chest X-Ray Images</h3>
+          <p>Machine learning-based pneumonia detection system using chest X-ray images, implementing HOG feature extraction and evaluating SVM, KNN, Random Forest, and Logistic Regression classifiers for disease classification.</p>
+          <div class="card-tags">
+            <span class="tag">Python</span>
+            <span class="tag">HOG</span>
+            <span class="tag">SVM</span>
+            <span class="tag">KNN</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Logistic Regression</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="container reveal">
+    <h2>Education</h2>
+    <ul class="edu-list">
+      <li class="edu-item">
+        <div>
+          <h3>B.E. Computer Science and Engineering</h3>
+          <p>Kongu Engineering College · 2024 – 2028</p>
+        </div>
+        <span class="score">CGPA: 7.52</span>
+      </li>
+      <li class="edu-item">
+        <div>
+          <h3>HSC (12th Grade)</h3>
+          <p>St. Joseph College Higher Secondary School · 2022 – 2024</p>
+        </div>
+        <span class="score">79.59%</span>
+      </li>
+      <li class="edu-item">
+        <div>
+          <h3>SSLC (10th Grade)</h3>
+          <p>St. Joseph College Higher Secondary School</p>
+        </div>
+        <span class="score">88%</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container reveal">
+    <h2>Contact</h2>
+    <p>Want to work together or just say hi? Reach out:</p>
+    <ul class="contact-list">
+      <li><a href="mailto:hariharann414@gmail.com">hariharann414@gmail.com</a></li>
+      <li><a href="tel:+919361323896">+91 93613 23896</a></li>
+      <li><a href="https://github.com/Hariharan-1211" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/hariharan-n-6a86bb326" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://leetcode.com/u/Hariharan-N" target="_blank" rel="noopener">LeetCode</a></li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Hariharan N. Built with HTML, CSS & JS.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+
+    navLinks.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Auto year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
